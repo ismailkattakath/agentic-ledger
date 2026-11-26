@@ -13,6 +13,7 @@
       "original": {
         "owner": "mightyiam",
         "repo": "files",
+        "rev": "3c14e6fc4450ffa0ea73ef1ac1613cdc7c5e9d50",
         "type": "github"
       }
     },
@@ -61,11 +62,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1795680940,
-        "narHash": "sha256-j2YcyTZurjYjuZX9xgMb4hpVzpJ+Z2EJjGOZgNxOafI=",
+        "lastModified": 1795691613,
+        "narHash": "sha256-nJhll/Xza4oPeq6gFSDge66Z3ApWB+fA2t8d11wIh4k=",
         "owner": "ismailkattakath",
         "repo": "repo-kit",
-        "rev": "2f08bc83f8f0d4e0e4f4cc18d2de55059439eb48",
+        "rev": "3b0b55ef58b50b30ba525849a3904383cabda082",
         "type": "github"
       },
       "original": {
