@@ -31,6 +31,39 @@
           year = "2026";
           holder = "Ismail Kattakath";
         };
+        # The repo-shape check: CLAUDE.md, the attribution block, LICENSE, the shared CI jobs
+        # and kattakath/.github pins no more than one release behind.
+        shape.enable = true;
+        # .claude/settings.json is generated: these keys plus the kit's attribution block.
+        claude = {
+          enable = true;
+          settings = {
+            enabledMcpjsonServers = [ ];
+            permissions = {
+              allow = [
+                "Read(./docs/**)"
+                "Read(./.claude/**)"
+                "Bash(pdfinfo *)"
+                "Bash(pdftotext *)"
+                "Bash(pdfimages *)"
+                "Bash(python3 -m unittest *)"
+                "Bash(bean-check *)"
+                "Bash(bean-query *)"
+              ];
+              deny = [
+                "Read(./.env)"
+                "Read(./.env.*)"
+                "Read(./.envrc.local)"
+                "Edit(./.envrc.local)"
+                "Bash(secret reveal *)"
+                "Bash(secret exec *)"
+                "Bash(secret copy *)"
+                "Bash(secret set *)"
+                "mcp__claude_ai_Google_Drive__share_file"
+              ];
+            };
+          };
+        };
       };
 
       perSystem =
