@@ -58,6 +58,9 @@
                 "Bash(secret exec *)"
                 "Bash(secret copy *)"
                 "Bash(secret set *)"
+                # The user-scope deniedMcpServers already blocks this whole connector, but it
+                # does not load in Codespaces or on another machine; this copy guards there.
+                "mcp__claude_ai_Google_Drive__share_file"
               ];
             };
           };

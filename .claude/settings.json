@@ -24,7 +24,8 @@
       "Bash(secret reveal *)",
       "Bash(secret exec *)",
       "Bash(secret copy *)",
-      "Bash(secret set *)"
+      "Bash(secret set *)",
+      "mcp__claude_ai_Google_Drive__share_file"
     ]
   }
 }
