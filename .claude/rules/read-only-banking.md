@@ -20,7 +20,7 @@ authenticates — including every two-factor step. Measured 2026-10-30: several 
 sitting without the agent handling a single password.
 
 **Never solve or bypass a captcha.** A site that gates the built-in pane behind bot detection
-is a page-lab Chromium job, where the session already exists (ADR-0001).
+is a Claude in Chrome job, in the operator's own signed-in Chrome (ADR-0001).
 
 ## Safe to do without asking
 

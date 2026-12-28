@@ -17,10 +17,10 @@ in this project an obligation is a due date with a fee behind it.
 
 | What | Tool |
 |---|---|
-| Checklist | Google Tasks via the `google-workspace-mcp` plugin's Tasks tools |
+| Checklist | Google Tasks via the Kattakath Workspace connector's Tasks tools |
 | Documents | the data folder named in CLAUDE.md |
 | Lender figures | the institution's own screen, read today (`read-lender`) |
-| Confirmations | the Gmail connector (`ismail@kattakath.com`) |
+| Confirmations | the Kattakath Workspace connector's Gmail tools |
 
 ## The evidence bar
 

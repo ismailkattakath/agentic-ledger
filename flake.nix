@@ -46,7 +46,6 @@
                 "Bash(pdfinfo *)"
                 "Bash(pdftotext *)"
                 "Bash(pdfimages *)"
-                "Bash(python3 -m unittest *)"
                 "Bash(bean-check *)"
                 "Bash(bean-query *)"
               ];
@@ -59,7 +58,6 @@
                 "Bash(secret exec *)"
                 "Bash(secret copy *)"
                 "Bash(secret set *)"
-                "mcp__claude_ai_Google_Drive__share_file"
               ];
             };
           };

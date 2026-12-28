@@ -22,7 +22,7 @@ server, a skill or a dependency.
 
 | Layer | Components | Can act outward? |
 |---|---|---|
-| READ | CRA + bank portals in the **built-in browser pane** · Gmail and Drive **connectors** · the operator's Android phone over **ADB** for WhatsApp · web mail with no connector via **page-lab Chromium** | No |
+| READ | CRA + bank portals in the **built-in browser pane** · Gmail and Drive through the **Kattakath Workspace connector** · the operator's Android phone over **ADB** for WhatsApp · gated sites and web mail with no connector via **Claude in Chrome** | No |
 | RECORD | The data folder + **Google Tasks** (one list per matter) + the **derived Beancount journal** in Drive, built by the `beancount` plugin from statements + the Sheet's Category rules and Review decisions tabs (ADR-0004) | No |
 | ASSEMBLE | PDFs verified by text extraction, named `NN-topic-detail.pdf` | No |
 | SEND | A verified recipient's **secure portal** · Gmail connector, draft-first · WhatsApp from the phone. **The operator decides every send** | **Yes** |
@@ -57,7 +57,7 @@ never lives here in the first place. A `.gitignore` cannot protect a path outsid
 | Path | Owns |
 |---|---|
 | `.mcp.json` | Project MCP servers. **Deliberately empty** — everything used is user scope or an enabled plugin (ADR-0001) |
-| `.claude/settings.json` | Permissions and the hook wiring |
+| `.claude/settings.json` | Permissions and the attribution block. **Generated** from `flake.nix` (`repoKit.claude`): edit there, then `nix run .#write-files` |
 | `.claude/rules/` | Policy, one file per rule — read the directory |
 | `.claude/skills/` | The procedures, one directory per skill — read the directory |
 | `docs/adr/` | The decisions and what they beat |

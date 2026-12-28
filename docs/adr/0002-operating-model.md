@@ -12,7 +12,7 @@ This repo keeps no copy (`rules/no-data-here.md`).
 
 | Layer | How | Can act outward? |
 |---|---|---|
-| **READ** | CRA and bank portals in the built-in browser pane · Gmail and Drive connectors · the operator's Android phone over ADB for WhatsApp · web mail with no connector via page-lab Chromium | No |
+| **READ** | CRA and bank portals in the built-in browser pane · Gmail and Drive through the Kattakath Workspace connector · the operator's Android phone over ADB for WhatsApp · gated sites and web mail with no connector via Claude in Chrome | No |
 | **RECORD** | The Google Drive data folder named in CLAUDE.md (schedule, package inventory, write-ups) + Google Tasks | No |
 | **ASSEMBLE** | PDFs verified by text extraction, named `NN-topic-detail.pdf`, staged in the data folder | No |
 | **SEND** | A verified recipient's secure portal · Gmail connector, draft-first · WhatsApp from the phone | **Yes**, operator-decided |
