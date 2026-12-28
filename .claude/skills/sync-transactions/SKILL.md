@@ -40,11 +40,12 @@ them for history, never write them.
 3. **Move the file into Drive at once:** `Statements/<Institution>/`. It never stays in
    `~/Downloads`, never enters this repo (`.gitignore` blocks the formats as a backstop), and
    is never `cat`'d into the transcript.
-4. **Extract into the cache**, one JSONL per file, named by the file's sha256:
+4. **Extract into the cache** with the `statement-extract:extract` skill (it owns the
+   launcher, `$SE`), one JSONL per file, named by the file's sha256. Load the skill, put its
+   `SE=…` line in the same Bash command (shell variables do not persist), and pass:
 
    ```bash
    FIN="${LEDGER_DRIVE_DIR:?set it to the finance folder in Drive}"
-   SE="$(python3 -c 'import json,os;print(json.load(open(os.path.expanduser("~/.claude/plugins/installed_plugins.json")))["plugins"]["statement-extract@kattakath"][0]["installPath"])')/scripts/statement-extract"
    # The run log records reconcile checks WITH figures: keep it in the data folder.
    export STATEMENT_EXTRACT_LOG="$FIN/statement-extract/runs.jsonl"
    python3 -I "$SE" extract "<file>" --accounts "$FIN/statement-extract/accounts.toml" \
@@ -81,10 +82,10 @@ them for history, never write them.
    rules (A:K), Review decisions (A:G) and Budgets (A:F). One `get_spreadsheet` call with all
    three ranges and `formattedValue` only. The connector may save a large result to the
    session's `tool-results/` folder; convert it with a script and **delete that file**.
-7. **Build** with the `beancount:build` skill:
+7. **Build** with the `beancount:build` skill (it owns the launcher, `$KIT`). Load the skill,
+   put its `KIT=…` line in the same Bash command, and pass:
 
    ```bash
-   KIT="$(python3 -c 'import json,os;print(json.load(open(os.path.expanduser("~/.claude/plugins/installed_plugins.json")))["plugins"]["beancount@kattakath"][0]["installPath"])')/scripts/beancount-kit"
    "$KIT" build "$FIN/Ledger/cache" --ledger "$FIN/Ledger/ledger.toml" \
      --rules <scratch>/rules.csv --decisions <scratch>/decisions.csv \
      --accounts "$FIN/statement-extract/accounts.toml" \

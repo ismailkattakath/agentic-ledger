@@ -16,9 +16,8 @@ Inputs
                         (amount sent + fee, or the gross purchase)
                alt      optional list of other plausible charges (e.g. amount without the fee)
                currency ISO code of `charge`
-  --ledger   JSON list of ledger rows, either `beancount-kit build --emit-rows` output
-             (columns A-L) or the legacy [sheet_row, date, amount, payee, memo, institution,
-             account, category, key, currency] (amount negative = money out)
+  --ledger   JSON list of ledger rows: `beancount-kit build --emit-rows` output (columns A-L,
+             amount negative = money out). Any other row shape is refused
   Each link becomes a "Review decisions" row: key, service = source, service_ref = id.
   --payee    SOURCE=REGEX, repeatable. A ledger row is a candidate for SOURCE only if
              "<payee> <memo>" matches REGEX (case-insensitive)
@@ -79,27 +78,20 @@ def main():
     sources = json.load(open(a.sources, encoding="utf-8"))
     ledger = []
     for i, r in enumerate(json.load(open(a.ledger, encoding="utf-8"))):
-        if len(r) == 12:  # beancount-kit build --emit-rows: columns A-L, no row number
-            ledger.append(
-                dict(
-                    row=i,
-                    date=day(r[0]),
-                    amt=money(r[1]),
-                    text=f"{r[2]} {r[3]}",
-                    key=r[8],
-                    cur=r[11] or "CAD",
-                )
+        # beancount-kit build --emit-rows: columns A-L, no row number
+        if len(r) != 12:
+            sys.exit(
+                f"link_sources: --ledger row {i} has {len(r)} columns, want 12 "
+                "(beancount-kit build --emit-rows)"
             )
-            continue
-        r = list(r) + [""] * (10 - len(r))
         ledger.append(
             dict(
-                row=int(r[0]),
-                date=day(r[1]),
-                amt=money(r[2]),
-                text=f"{r[3]} {r[4]}",
+                row=i,
+                date=day(r[0]),
+                amt=money(r[1]),
+                text=f"{r[2]} {r[3]}",
                 key=r[8],
-                cur=r[9] or "CAD",
+                cur=r[11] or "CAD",
             )
         )
 
