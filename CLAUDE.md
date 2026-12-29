@@ -33,6 +33,28 @@ server, a skill or a dependency.
 Lives in the matter's Google Tasks list — never in this repo
 (`rules/no-data-here.md`).
 
+## Tick evidence
+
+The `tick-checklist@kattakath` plugin holds the method; this table is the bar. **A wrong tick
+silently hides an obligation**, and here an obligation is a due date with a fee behind it.
+
+- List: the matter's list in Google Tasks (one per matter); retire it as `Archive · <name>`.
+- Sources: the data folder under `$LEDGER_DRIVE_DIR`; the lender's own screen, read today
+  (`read-lender`); the "Transactions Ledger" Sheet → Credit terms; Gmail Sent Items and
+  official sender domains, through the Kattakath Workspace connector; the WhatsApp chat on the
+  operator's phone.
+
+| Task | Ticks only when |
+|---|---|
+| A document is held | the file is in the data folder **and** has passed `verify-package-document` (page count, real text or an expected scan, no stray placeholders) |
+| A figure is captured | read **at the lender** today and written to "Transactions Ledger" → Credit terms, with derived values labelled |
+| A payment is made | it appears **on the account** at the lender, not in an email and not because the operator said it would be paid |
+| A document was sent | it appears in Gmail **Sent Items**, or the WhatsApp chat shows it delivered |
+| A question is answered | the operator answered it, or a primary source did |
+
+Manual only: none beyond the plugin's never-list. The send, payment or submission itself is
+always the operator's (ADR-0002); the agent ticks only its evidence.
+
 ## Where the data lives — NOT in this repo
 
 **This repo holds procedures. It never holds a document, a balance, an account number or a
