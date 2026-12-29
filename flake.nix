@@ -33,7 +33,15 @@
         };
         # The repo-shape check: CLAUDE.md, the attribution block, LICENSE, the shared CI jobs
         # and kattakath/.github pins no more than one release behind.
-        shape.enable = true;
+        shape = {
+          enable = true;
+          # The thin callers must equal repo-kit's template copies (pins and per-repo inputs aside).
+          callers = [
+            "arm-dependabot.yml"
+            "status-labels.yml"
+            "update-flake-lock.yml"
+          ];
+        };
         # .claude/settings.json is generated: these keys plus the kit's attribution block.
         claude = {
           enable = true;
