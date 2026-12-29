@@ -47,6 +47,8 @@
           enable = true;
           settings = {
             enabledMcpjsonServers = [ ];
+            # The generic tick method; this repo's evidence table is CLAUDE.md § Tick evidence.
+            enabledPlugins."tick-checklist@kattakath" = true;
             permissions = {
               allow = [
                 "Read(./docs/**)"

@@ -6,6 +6,9 @@
     "sessionUrl": false
   },
   "enabledMcpjsonServers": [],
+  "enabledPlugins": {
+    "tick-checklist@kattakath": true
+  },
   "permissions": {
     "allow": [
       "Read(./docs/**)",
